@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anandha Pathmanaban — Graphic Designer &amp; Video Editor</title>
+  <meta name="description" content="3D Interactive Bento Portfolio of Anandha Pathmanaban — Graphic Designer, Photo Manipulator & Video Editor from Coimbatore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- Custom Cursor & Ambient Spotlight -->
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- 3D Rotating Cubes Preloader (matching reference 00:55) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="cube-cluster">
+      <div class="cube-3d"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span><span class="f5"></span><span class="f6"></span></div>
+      <div class="cube-3d cube-red"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span><span class="f5"></span><span class="f6"></span></div>
+      <div class="cube-3d cube-sm"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span><span class="f5"></span><span class="f6"></span></div>
+    </div>
+    <div class="preloader-meta">
+      <span class="preloader-count" id="preloaderCount">0%</span>
+      <span class="preloader-line">LOADING 3D PORTFOLIO // ANANDHA PATHMANABAN</span>
+    </div>
+  </div>
+
+  <!-- Floating Ember Particles -->
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark">ANANDHA<span class="red-dot">.</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#works">Works</a>
+        <a href="#raw-to-real">Showreel</a>
+        <a href="#workflow">Process</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/docs/anandha-pathmanaban-resume.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-ghost nav-resume-btn">Resume PDF</a>
+        <button type="button" class="btn btn-sm btn-red" data-open-reel>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Play Reels
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav aria-label="Mobile">
+        <a href="#works" class="mobile-link">Works</a>
+        <a href="#raw-to-real" class="mobile-link">Showreel</a>
+        <a href="#workflow" class="mobile-link">Process</a>
+        <a href="#journey" class="mobile-link">Journey &amp; About</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="assets/docs/anandha-pathmanaban-resume.pdf" target="_blank" rel="noopener" class="mobile-link">Resume PDF &nearr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Layered 3D Hero Stage (matching reference 00:01 - 00:04 & 00:57) -->
+    <section class="hero-stage" id="hero">
+      <div class="hero-red-glow" aria-hidden="true"></div>
+      <div class="container hero-stage-inner">
+        <!-- Layer 1 (Back): Giant Red Display Typography -->
+        <div class="hero-bg-type parallax-layer" data-depth="0.18" aria-hidden="true">
+          <span>PORTFOLIO</span>
+        </div>
+
+        <!-- Layer 2 (Left & Front): Name Badge + Role + Controls -->
+        <div class="hero-left-col parallax-layer" data-depth="0.32">
+          <div class="hello-badge">
+            <span class="live-red-dot"></span>
+            HELLO, I'M
+          </div>
+          <h1 class="hero-display-name">
+            ANANDHA<br />
+            <span class="red-text">PATHMANABAN</span><span class="white-dot">.</span>
+          </h1>
+          <p class="hero-sub">
+            Graphic Designer &amp; Video Editor crafting bold posters, surreal photo manipulations, vector art, and high-energy Premiere Pro &amp; After Effects cuts.
+          </p>
+
+          <div class="hero-btn-row">
+            <button type="button" class="btn btn-red" data-open-reel>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch Video Edits
+            </button>
+            <a href="#works" class="btn btn-ghost">Explore Works &darr;</a>
+            <a href="https://www.instagram.com/designer_zenitsu/" target="_blank" rel="noopener" class="btn btn-ghost">@designer_zenitsu &nearr;</a>
+          </div>
+        </div>
+
+        <!-- Layer 3 (Center/Right): Overlapping 3D Portrait Frame + Floating Glass Chips -->
+        <div class="hero-center-portrait parallax-layer" data-depth="0.48">
+          <div class="neon-x-behind" aria-hidden="true">
+            <span class="beam b1"></span>
+            <span class="beam b2"></span>
+          </div>
+
+          <div class="hero-portrait-3d" id="heroPortraitCard">
+            <img src="assets/portrait/anandha-hero.jpg" alt="Anandha Pathmanaban portrait" />
+            <div class="portrait-vignette"></div>
+          </div>
+
+          <!-- Floating 3D UI Cards around Portrait -->
+          <div class="float-glass-card float-card-tl">
+            <span class="mono-tag">DISCIPLINE</span>
+            <strong>Graphic Designer</strong>
+          </div>
+          <div class="float-glass-card float-card-br">
+            <span class="mono-tag">POST-PROD</span>
+            <strong>Video Editor &amp; AE</strong>
+          </div>
+          <div class="float-glass-card float-card-bl">
+            <span class="red-num">30+</span>
+            <span>Real Works</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Showcase Section (matching reference 00:05 - 00:13) -->
+    <section class="section" id="works">
+      <div class="container">
+        <!-- Top Bento Row -->
+        <div class="bento-top-grid">
+          <div class="bento-box bento-intro scroll-3d">
+            <div class="bento-head">
+              <span class="mono-tag red-tag">SELECTED WORKS // 2026</span>
+              <a href="https://www.instagram.com/designer_zenitsu/" target="_blank" rel="noopener" class="bento-pill">@designer_zenitsu &bull; 1K+ &nearr;</a>
+            </div>
+            <h2>KARYA &amp; <span class="red-text">VISUAL ARCHIVE</span>.</h2>
+            <p>Only top-tier, finished works—promotional posters, Photoshop matte composites, commercial menus, bilingual client flyers, and Premiere Pro / After Effects edits.</p>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter projects">
+              <button type="button" class="filter-btn is-active" data-filter="all">All (12)</button>
+              <button type="button" class="filter-btn" data-filter="graphic">Graphic Design</button>
+              <button type="button" class="filter-btn" data-filter="manipulation">Manipulation</button>
+              <button type="button" class="filter-btn" data-filter="video">Video &amp; Reels</button>
+            </div>
+          </div>
+
+          <div class="bento-side-stack">
+            <div class="bento-box bento-reel-mini scroll-3d" role="button" tabindex="0" data-open-reel>
+              <video src="assets/videos/veera-adoro-reel.mp4" muted loop autoplay playsinline preload="metadata"></video>
+              <div class="bento-reel-overlay">
+                <span class="work-pill-video">LIVE PREVIEW &bull; 5 REELS</span>
+                <strong>Launch Interactive Video Player &rarr;</strong>
+              </div>
+            </div>
+
+            <div class="bento-box bento-tools-mini scroll-3d">
+              <span class="mono-tag">CORE TOOLCHAIN</span>
+              <div class="mini-tool-row">
+                <span>Ps</span><span>Ai</span><span>Pr</span><span>Ae</span><span>Id</span><span>Cd</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Tilt Works Grid (Curated High-Craft Works Only) -->
+        <div class="works-grid" id="worksGrid">
+          <article class="work-card scroll-3d" data-category="graphic" data-project="adoro-admissions">
+            <div class="work-thumb">
+              <img src="assets/works/adoro-admissions-2026.jpg" alt="Adoro Multimedia Admissions Open 2026 crimson designer poster" loading="lazy" />
+              <span class="work-pill">CAMPAIGN POSTER</span>
+            </div>
+            <div class="work-info">
+              <h3>Adoro — Admissions Open 2026</h3>
+              <p>Dark crimson &amp; gold studio creative featuring designer lighting and floating Adobe tool icons.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="manipulation" data-project="skull-waterfall">
+            <div class="work-thumb">
+              <img src="assets/works/skull-waterfall-manipulation.jpg" alt="Skull waterfall matte photo manipulation" loading="lazy" />
+              <span class="work-pill">MANIPULATION</span>
+            </div>
+            <div class="work-info">
+              <h3>Skull Waterfall Composite</h3>
+              <p>Surreal matte painting blending cliff textures, waterfalls, and atmospheric jungle lighting.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="video" data-project="veera-adoro">
+            <div class="work-thumb work-thumb-video">
+              <video src="assets/videos/veera-adoro-reel.mp4" muted playsinline preload="metadata"></video>
+              <span class="work-pill work-pill-video">MP4 REEL</span>
+            </div>
+            <div class="work-info">
+              <h3>Veera Veera — Adoro Promo</h3>
+              <p>High-energy beat-synced promotional reel cut in Adobe Premiere Pro with dramatic pacing.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="graphic" data-project="penguin-menu">
+            <div class="work-thumb">
+              <img src="assets/works/penguin-hotel-menu.jpg" alt="Hotel Penguin Express menu card" loading="lazy" />
+              <span class="work-pill">MENU DESIGN</span>
+            </div>
+            <div class="work-info">
+              <h3>Hotel Penguin Express Menu</h3>
+              <p>Dark multi-cuisine restaurant menu board with category ribbons &amp; food cutouts.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="video" data-project="mt-bike">
+            <div class="work-thumb work-thumb-video">
+              <video src="assets/videos/mt-bike-edit.mp4" muted playsinline preload="metadata"></video>
+              <span class="work-pill work-pill-video">MP4 REEL</span>
+            </div>
+            <div class="work-info">
+              <h3>MT Bike — Action Speed Edit</h3>
+              <p>Beat-synced motorcycle montage utilizing Premiere Pro masking &amp; speed ramps.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="manipulation" data-project="camera-lens">
+            <div class="work-thumb">
+              <img src="assets/works/camera-lens-manipulation.png" alt="Camera lens sunset railway manipulation" loading="lazy" />
+              <span class="work-pill">MANIPULATION</span>
+            </div>
+            <div class="work-info">
+              <h3>Through The Lens Journey</h3>
+              <p>Conceptual double-exposure composite merging DSLR perspective, smoke, and sunset tones.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="graphic" data-project="uchiha-poster">
+            <div class="work-thumb">
+              <img src="assets/works/uchiha-crimson-poster.png" alt="Uchiha crimson night poster" loading="lazy" />
+              <span class="work-pill">POSTER ART</span>
+            </div>
+            <div class="work-info">
+              <h3>Crimson Moon Poster Art</h3>
+              <p>High-contrast red &amp; obsidian illustration with glowing atmospheric ember depth.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="video" data-project="shine-parlor">
+            <div class="work-thumb work-thumb-video">
+              <video src="assets/videos/shine-parlor-commercial.mp4" muted playsinline preload="metadata"></video>
+              <span class="work-pill work-pill-video">MP4 REEL</span>
+            </div>
+            <div class="work-info">
+              <h3>Shine Parlor Commercial</h3>
+              <p>Fast-paced salon promo cut in Premiere Pro with smooth rhythmic transitions.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="graphic" data-project="adoro-master">
+            <div class="work-thumb">
+              <img src="assets/works/adoro-master-poster.jpg" alt="Adoro Multimedia Engineering poster" loading="lazy" />
+              <span class="work-pill">CAMPAIGN</span>
+            </div>
+            <div class="work-info">
+              <h3>Adoro Multimedia Engineering</h3>
+              <p>9-module course poster uniting custom linear icons and structured typography.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="video" data-project="video-editing-promo">
+            <div class="work-thumb work-thumb-video">
+              <video src="assets/videos/video-editing-promo.mp4" muted playsinline preload="metadata"></video>
+              <span class="work-pill work-pill-video">MP4 REEL</span>
+            </div>
+            <div class="work-info">
+              <h3>Video Editing Course Promo</h3>
+              <p>Dynamic AI-integrated course reel with crisp motion graphics &amp; voiceover timing.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="manipulation" data-project="color-grade">
+            <div class="work-thumb">
+              <img src="assets/works/color-grading-split.jpg" alt="Portrait color grading split study" loading="lazy" />
+              <span class="work-pill">COLOR GRADE</span>
+            </div>
+            <div class="work-info">
+              <h3>Portrait Color Grading Study</h3>
+              <p>Before/after color look-dev balancing skin tones with stylized crimson-violet mood.</p>
+            </div>
+          </article>
+
+          <article class="work-card scroll-3d" data-category="graphic" data-project="adoro-workshop">
+            <div class="work-thumb">
+              <img src="assets/works/adoro-workshop-poster.png" alt="Career Launch Workshop poster" loading="lazy" />
+              <span class="work-pill">EVENT POSTER</span>
+            </div>
+            <div class="work-info">
+              <h3>Career Launch Workshop</h3>
+              <p>Clean editorial event flyer highlighting workshop agenda, pricing badge &amp; Coimbatore venue.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Instagram @designer_zenitsu Bento + Client Flyers & Vector PDFs -->
+        <div class="bento-recognition-row">
+          <div class="bento-box bento-stat-hero scroll-3d">
+            <div class="bento-head">
+              <span class="mono-tag">INSTAGRAM // @DESIGNER_ZENITSU</span>
+              <span class="bento-pill">64 POSTS</span>
+            </div>
+            <div class="mega-stat"><span class="count-num" data-target="1000">0</span><span class="red-text">+</span></div>
+            <p>Followers on <strong>@designer_zenitsu</strong> — featuring 3D pop-out posters, isometric roadmaps, Frozen Fog edits, and 3D/AI reels.</p>
+            <div class="insta-quick-grid">
+              <a href="https://www.instagram.com/designer_zenitsu/p/DftSAi_oq3N/" target="_blank" rel="noopener" class="insta-tag-link">3D Pop-Out Poster &nearr;</a>
+              <a href="https://www.instagram.com/adoro_multimedia/p/DgJsphHIPi0/" target="_blank" rel="noopener" class="insta-tag-link">Full Stack 3D Roadmap &nearr;</a>
+              <a href="https://www.instagram.com/adoro_multimedia/p/Df6S2N1GiB5/" target="_blank" rel="noopener" class="insta-tag-link">Frozen Fog Effect &nearr;</a>
+              <a href="https://www.instagram.com/designer_zenitsu/reel/Dftpmz_omTg/" target="_blank" rel="noopener" class="insta-tag-link">3D Sci-Fi City Reel &nearr;</a>
+              <a href="https://www.instagram.com/designer_zenitsu/reel/Df9lBzaoVQk/" target="_blank" rel="noopener" class="insta-tag-link">CSK Cricket Reel &nearr;</a>
+              <a href="https://www.instagram.com/adoro_multimedia/reel/Df7FbYht67U/" target="_blank" rel="noopener" class="insta-tag-link">Cinematic Sunrise Reel &nearr;</a>
+            </div>
+          </div>
+
+          <div class="bento-box bento-docs-panel scroll-3d">
+            <div class="bento-head">
+              <span class="mono-tag">CLIENT FLYERS, VECTOR ART &amp; PDF ARCHIVE</span>
+              <span class="mono-tag red-tag">INSPECT / OPEN</span>
+            </div>
+            <div class="docs-mini-list">
+              <button type="button" class="doc-row" data-project-trigger="star-health">
+                <span class="doc-badge">PS</span>
+                <strong>Star Health Insurance Flyer</strong>
+                <span>Bilingual Tamil client poster</span>
+                <em>Preview &rarr;</em>
+              </button>
+              <button type="button" class="doc-row" data-project-trigger="lic-poster">
+                <span class="doc-badge">PS</span>
+                <strong>LIC Freedom Insurance Flyer</strong>
+                <span>Tamil &amp; English marketing</span>
+                <em>Preview &rarr;</em>
+              </button>
+              <button type="button" class="doc-row" data-project-trigger="adoro-beginner">
+                <span class="doc-badge">PS</span>
+                <strong>Beginner Graphic Design Poster</strong>
+                <span>Course creative &amp; tool icons</span>
+                <em>Preview &rarr;</em>
+              </button>
+              <a href="assets/docs/vector-portrait.pdf" target="_blank" rel="noopener" class="doc-row">
+                <span class="doc-badge">AI</span>
+                <strong>Vector Portrait Illustration</strong>
+                <span>Layered Illustrator shading</span>
+                <em>View PDF &nearr;</em>
+              </a>
+              <a href="assets/docs/vector-3d-anime.pdf" target="_blank" rel="noopener" class="doc-row">
+                <span class="doc-badge">AI</span>
+                <strong>3D Anime Style Vector Art</strong>
+                <span>Character lighting study</span>
+                <em>View PDF &nearr;</em>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid-Page 3D Showcase Banner: FROM RAW. TO REAL. (matching reference 00:21 - 00:31) -->
+    <section class="section section-dark-alt" id="raw-to-real">
+      <div class="container">
+        <div class="raw-banner">
+          <div class="raw-copy scroll-3d">
+            <span class="mono-tag red-tag">VIDEO EDITING &amp; MOTION</span>
+            <h2 class="raw-title">
+              FROM RAW.<br />
+              <span class="red-text">TO REAL.</span>
+            </h2>
+            <p>
+              Transforming raw camera clips, audio beats, and brand assets into tight, scroll-stopping commercial edits and After Effects motion pieces.
+            </p>
+            <div class="raw-btn-row">
+              <button type="button" class="btn btn-red" data-open-reel>Open 5-Reel Player</button>
+              <a href="assets/docs/anandha-pathmanaban-resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Resume PDF &nearr;</a>
+            </div>
+          </div>
+
+          <!-- 3D Angled Floating Reel Frame -->
+          <div class="raw-3d-stage scroll-3d">
+            <div class="angled-screen" role="button" tabindex="0" data-open-reel aria-label="Play video reel">
+              <video src="assets/videos/mt-bike-edit.mp4" muted loop autoplay playsinline preload="metadata"></video>
+              <div class="angled-hud">
+                <span class="live-red-dot"></span>
+                <span>PREMIERE PRO // SPEED RAMP &amp; MASKING</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Statement Bento with Editing Photo -->
+        <div class="story-bento">
+          <div class="story-statement scroll-3d">
+            <h3>NOT JUST <span class="red-text">VISUALS</span>,<br />STORIES THAT MOVE.</h3>
+            <p>Currently pursuing B.Sc. Animation at Adoro Multimedia, Coimbatore—bridging Tamil &amp; English graphic design with cinema-inspired pacing.</p>
+          </div>
+          <div class="story-photo-3d scroll-3d">
+            <div class="angled-photo-card">
+              <div class="about-img-wrap">
+                <img src="assets/portrait/anandha-editing.jpg" alt="Anandha Pathmanaban editing video timeline on laptop" id="aboutPortraitImg" />
+              </div>
+              <div class="photo-switcher-bar">
+                <div class="about-photo-tabs" role="tablist" aria-label="Switch portrait photo">
+                  <button type="button" class="about-photo-tab is-active" data-photo="editing">Editing</button>
+                  <button type="button" class="about-photo-tab" data-photo="portrait">Portrait</button>
+                  <button type="button" class="about-photo-tab" data-photo="sketch">Sketch</button>
+                </div>
+                <span class="mono-tag">BEHIND THE CRAFT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Process Bento (matching reference 00:32 - 00:38) -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-center-head scroll-3d">
+          <span class="section-kicker">WORKFLOW</span>
+          <h2 class="section-big-title">HOW I <span class="red-text">CRAFT</span>.</h2>
+        </div>
+
+        <div class="process-bento">
+          <div class="process-steps scroll-3d" id="processSteps">
+            <button type="button" class="process-step-btn is-active" data-step="0">
+              <span class="step-idx">01</span>
+              <div>
+                <strong>Concept &amp; Visual Direction</strong>
+                <span>Moodboards, typography &amp; color palette</span>
+              </div>
+              <span class="step-arrow">&rarr;</span>
+            </button>
+            <button type="button" class="process-step-btn" data-step="1">
+              <span class="step-idx">02</span>
+              <div>
+                <strong>Graphic Design &amp; Compositing</strong>
+                <span>Posters, menus, vector art &amp; photo manipulation</span>
+              </div>
+              <span class="step-arrow">&rarr;</span>
+            </button>
+            <button type="button" class="process-step-btn" data-step="2">
+              <span class="step-idx">03</span>
+              <div>
+                <strong>Rhythmic Cut &amp; Motion</strong>
+                <span>Premiere Pro edits, masking &amp; After Effects</span>
+              </div>
+              <span class="step-arrow">&rarr;</span>
+            </button>
+            <button type="button" class="process-step-btn" data-step="3">
+              <span class="step-idx">04</span>
+              <div>
+                <strong>Color Grade &amp; Multi-Format Master</strong>
+                <span>Print-ready PDFs, social reels &amp; 4K/HD exports</span>
+              </div>
+              <span class="step-arrow">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="process-spotlight-card scroll-3d" id="processSpotlight">
+            <span class="mono-tag" id="processStepCode">STEP 01 // DIRECTION</span>
+            <h3 id="processTitle">Concept &amp; Visual Direction</h3>
+            <p id="processDesc">Every project begins with sharp visual hierarchy—mapping out focal points, typography contrast, and emotional tone before opening Photoshop, Illustrator, or Premiere Pro.</p>
+            <div class="process-tags" id="processTags">
+              <span>Moodboards</span><span>Grid Systems</span><span>Color Theory</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Animated 3D Education & Skills Journey (matching reference 00:39 - 00:43) -->
+    <section class="section section-dark-alt" id="journey">
+      <div class="container journey-grid">
+        <div class="journey-left scroll-3d">
+          <span class="section-kicker">BACKGROUND</span>
+          <h2 class="section-big-title left">
+            EDUCATION.<br />
+            <span class="red-text">SKILLS.</span>
+          </h2>
+          <p class="journey-copy">
+            Building strong creative foundations in Coimbatore while delivering real commercial posters, social campaigns, and video edits.
+          </p>
+
+          <div class="skills-compact" id="skillsGrid">
+            <div class="skill-item">
+              <div class="skill-top"><span>Adobe Photoshop</span><span class="skill-pct">92%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-top"><span>Adobe Premiere Pro</span><span class="skill-pct">90%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-top"><span>Adobe Illustrator</span><span class="skill-pct">88%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-top"><span>Adobe After Effects</span><span class="skill-pct">84%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="84%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-top"><span>InDesign &amp; CorelDRAW</span><span class="skill-pct">85%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey-cards">
+          <div class="milestone-card scroll-3d">
+            <span class="milestone-year">2026 — PRESENT</span>
+            <h3>B.Sc. Animation (1st Year)</h3>
+            <p>Adoro Multimedia, Coimbatore, Tamil Nadu — Focusing on Graphic Design, Video Editing, Motion Graphics &amp; Visual Storytelling.</p>
+          </div>
+          <div class="milestone-card scroll-3d">
+            <span class="milestone-year">2025 — 2026</span>
+            <h3>Higher Secondary (12th)</h3>
+            <p>ABC Matric Higher Secondary School, Coimbatore, Tamil Nadu.</p>
+          </div>
+          <div class="milestone-card scroll-3d">
+            <span class="milestone-year">2023 — 2024</span>
+            <h3>SSLC (10th)</h3>
+            <p>ABC Matric Higher Secondary School, Coimbatore, Tamil Nadu &bull; Fluent in Tamil &amp; English.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Contact Section (matching reference 00:44 - 00:54) -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-bento">
+          <div class="contact-left-cta scroll-3d">
+            <span class="section-kicker">AVAILABLE FOR WORK</span>
+            <h2 class="cta-mega">
+              LET'S WORK<br />
+              <span class="red-text">TOGETHER</span>.
+            </h2>
+            <p class="contact-sub">Need high-impact posters, brand visuals, photo manipulations, or a sharp Premiere Pro / After Effects edit?</p>
+
+            <div class="make-it-real-card">
+              <div>
+                <span class="mono-tag">DIRECT LINE</span>
+                <strong>MAKE IT REAL.</strong>
+                <p>anandhapathmanaban00@gmail.com &bull; +91 8637490354</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" id="copyEmailBtn">Copy Email</button>
+            </div>
+
+            <div class="direct-links">
+              <a href="https://www.instagram.com/designer_zenitsu/" target="_blank" rel="noopener">Instagram (@designer_zenitsu) &nearr;</a>
+              <span>&bull;</span>
+              <a href="https://www.behance.net/ananthapathman1" target="_blank" rel="noopener">Behance &nearr;</a>
+              <span>&bull;</span>
+              <a href="assets/docs/anandha-pathmanaban-resume.pdf" target="_blank" rel="noopener">Resume PDF &nearr;</a>
+              <span>&bull;</span>
+              <span>Coimbatore, Tamil Nadu</span>
+            </div>
+          </div>
+
+          <div class="contact-card scroll-3d">
+            <form id="contactForm" class="contact-form-inner" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="clientName">YOUR NAME</label>
+                  <input type="text" id="clientName" name="name" placeholder="Enter your name" required />
+                </div>
+                <div class="form-field">
+                  <label for="clientEmail">EMAIL ADDRESS</label>
+                  <input type="email" id="clientEmail" name="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="projectType">PROJECT TYPE</label>
+                <select id="projectType" name="scope">
+                  <option value="Graphic Design / Poster">Graphic Design / Poster / Flyer</option>
+                  <option value="Video Editing (Premiere Pro)">Video Editing (Premiere Pro)</option>
+                  <option value="Photo Manipulation & Color Grade">Photo Manipulation &amp; Color Grade</option>
+                  <option value="Motion Graphics (After Effects)">Motion Graphics (After Effects)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="projectBrief">PROJECT BRIEF</label>
+                <textarea id="projectBrief" name="brief" rows="4" placeholder="Tell me about your project, references, and deadline..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-red btn-full">Send Message</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="yearNow">2026</span> Anandha Pathmanaban. Graphic Designer &amp; Video Editor.</p>
+      <a href="#top" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Work Inspection Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close modal">&times;</button>
+      <div class="modal-media">
+        <img src="" alt="" id="modalImage" hidden />
+        <video src="" controls playsinline id="modalVideo" hidden></video>
+      </div>
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span class="project-tag" id="modalCategory"></span>
+          <span class="project-year" id="modalYear"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-summary" id="modalSummary"></p>
+        <div class="modal-specs-grid">
+          <div><span class="mono-tag">ROLE</span><p id="modalRole"></p></div>
+          <div><span class="mono-tag">TOOLS</span><p id="modalTools"></p></div>
+          <div><span class="mono-tag">DELIVERABLES</span><p id="modalDeliverables"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Reel Player Modal -->
+  <div class="modal-backdrop" id="reelModal" hidden role="dialog" aria-modal="true" aria-labelledby="reelModalTitle">
+    <div class="modal-dialog modal-dialog-wide">
+      <div class="reel-modal-bar">
+        <div class="reel-modal-title-group">
+          <span class="live-red-dot"></span>
+          <h3 id="reelModalTitle">VIDEO REEL PLAYER — ANANDHA PATHMANABAN</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeReelModal" aria-label="Close reel modal">&times;</button>
+      </div>
+      <div class="reel-player-stage">
+        <video id="reelVideoPlayer" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="reel-controls">
+        <span class="mono-tag" id="reelChapterTag">REEL 01 // VEERA VEERA ADORO PROMO</span>
+        <div class="reel-chapters">
+          <button type="button" class="chapter-pill is-active" data-chapter="0">01 Veera Adoro</button>
+          <button type="button" class="chapter-pill" data-chapter="1">02 Video Course AI</button>
+          <button type="button" class="chapter-pill" data-chapter="2">03 Shine Parlor</button>
+          <button type="button" class="chapter-pill" data-chapter="3">04 MT Bike Cut</button>
+          <button type="button" class="chapter-pill" data-chapter="4">05 Digital Marketing</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
